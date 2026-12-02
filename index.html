@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stock Outlook: learn how stock screening works</title>
+<meta name="description" content="A beginner-friendly, open-source tool that scores stocks, shows a likely price range, and backtests simple rules. Educational only.">
+<style>
+:root{--bg:#fafaf7;--fg:#1d2420;--muted:#5b655f;--card:#fff;--line:#e3e6df;--accent:#1f6f50;--accent-fg:#fff;--warn-bg:#fff6e0;--warn-line:#e8c872}
+@media (prefers-color-scheme:dark){:root{--bg:#121614;--fg:#e8ece9;--muted:#9aa59f;--card:#1a201d;--line:#2a322e;--accent:#4fb98a;--accent-fg:#0b1511;--warn-bg:#2a2412;--warn-line:#6b5a22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 24px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.1;margin:0 0 12px}
+h2{font-size:26px;margin:0 0 12px}
+p{margin:0 0 14px}
+.lead{font-size:20px;color:var(--muted);max-width:620px}
+section{padding:28px 0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:14px 18px;margin:8px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn[aria-disabled]{opacity:.55;cursor:not-allowed}
+ol{padding-left:22px;margin:0}
+li{margin-bottom:8px}
+.paid{background:var(--card);border:1px dashed var(--accent);border-radius:14px;padding:24px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Stock Outlook</h1>
+  <p class="lead">A beginner-friendly way to learn how stock screening works. See what a stock’s numbers say, and why.</p>
+  <a class="btn" id="colab" href="https://colab.research.google.com/github/YOUR-USERNAME/YOUR-REPO/blob/main/Stock_Outlook.ipynb">Try it free in Colab</a>
+  <a class="btn alt" id="repo" href="https://github.com/YOUR-USERNAME/YOUR-REPO">View the code</a>
+  <div class="warn"><strong>Educational tool only.</strong> Not financial advice. It places no trades and does not predict prices. Most day traders lose money.</div>
+</header>
+
+<section>
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Scores, with reasons</h3><p>Short/medium-term and long-term factors such as earnings surprises, analyst revisions, momentum, free cash flow, valuation and balance sheet strength. Every point is explained.</p></div>
+    <div class="card"><h3>A likely price range</h3><p>Not a price target. A range based on the stock’s own recent volatility, centered on today’s price on purpose.</p></div>
+    <div class="card"><h3>Honest backtests</h3><p>Test a simple trend rule against buy and hold, with trading costs included. Only price-based rules are tested, so results never peek ahead.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol>
+    <li>Open the notebook in Google Colab. It’s free and there’s nothing to install.</li>
+    <li>Type a ticker symbol, like AAPL, and press play.</li>
+    <li>Read the score, the reasons behind it, and the price range.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>What it isn’t</h2>
+  <p>It doesn’t tell you what to buy or sell. Even well-documented factors like momentum are small edges that work on average across many stocks, not reliable calls on any single one. Treat it as a way to learn and to narrow a watchlist.</p>
+</section>
+
+<section>
+  <div class="paid">
+    <h2>Paid option</h2>
+    <!-- EDIT: describe what the paid option includes and its price -->
+    <p>Details coming soon.</p>
+    <!-- EDIT: replace the href below with your payment or signup link (for example a Stripe Payment Link, Gumroad page or Google Form) -->
+    <a class="btn" id="paid" href="PASTE-YOUR-PAYMENT-OR-SIGNUP-LINK-HERE">Join the waitlist</a>
+  </div>
+</section>
+
+<footer>
+  Educational tool, not financial advice. Not affiliated with Yahoo, FRED or the SEC. Open source under the MIT license.
+</footer>
+
+</div>
+<script>
+// Paid button: stays disabled until a real link is pasted in above.
+var paid = document.getElementById('paid');
+if (paid.getAttribute('href').indexOf('PASTE') === 0) {
+  paid.removeAttribute('href');
+  paid.setAttribute('aria-disabled', 'true');
+  paid.textContent = 'Coming soon';
+}
+// On GitHub Pages, fill in the Colab and code links automatically.
+var host = location.hostname, repo = location.pathname.split('/')[1];
+if (host.endsWith('.github.io') && repo) {
+  var user = host.split('.')[0];
+  document.getElementById('repo').href = 'https://github.com/' + user + '/' + repo;
+  document.getElementById('colab').href = 'https://colab.research.google.com/github/' + user + '/' + repo + '/blob/main/Stock_Outlook.ipynb';
+}
+</script>
+</body>
+</html>
