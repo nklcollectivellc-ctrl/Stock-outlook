@@ -13,7 +13,7 @@ Two small Python tools for learning how stock screening works:
 
 ## Quick start (easiest): Google Colab
 
-1. Click the badge: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-USERNAME/YOUR-REPO/blob/main/Stock_Outlook.ipynb)
+1. Click the badge: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nklcollectivellc-ctrl/Stock-outlook/blob/main/Stock_Outlook.ipynb)
 2. Choose **Runtime > Run all**.
 3. Change the ticker in the "Look up one stock" cell and run it again.
 
